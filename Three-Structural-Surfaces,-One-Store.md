@@ -24,3 +24,17 @@ The *ratios between populations* are themselves diagnostic — no other system c
 - **Bidirectional when declared.** A `cites` relation can auto-insert the reverse `cited_by` edge at assert time.
 
 A vector database gives you geometric proximity. A knowledge graph gives you authored structure. SERAPH gives you both — plus their interaction — in one file, with one provenance chain.
+
+### Declaring and Following Structure
+
+**Custom relationship declaration.** Applications may declare any relationships their domain requires, such as implements, supersedes, supports, refutes, derived-from, depends-on, authored-by, classified-as, or paired-with. Relationships may be unidirectional or bidirectional, weighted, and subject to retraction (with the retraction itself recorded, not silently applied).
+
+**Relationship traversal.** Queries may walk forward or backward along any declared relationship, filter by relationship type, and combine multiple relationships in a single query. Because relationships are recorded using the same append-only, ordered, tamper-evident mechanism as content, every traversal is reproducible and auditable.
+
+**Composition of similarity and structure.** Because all three traversal operations share the same geometry, they compose directly within a single query rather than across separate systems with their own consistency assumptions. Examples of the resulting pipelines:
+
+* Find content similar to this query, follow the IMPLEMENTS relationship, and return the resulting items ranked by their fit to the original query.
+* Beginning from this item, follow REFUTES one step, then find everything similar to those refutations.
+* From this claim, follow DERIVED-FROM back to its sources and surface any source that has since been SUPERSEDED.
+
+Each step is declarative, deterministic, and composable. The pipelines are the queries. Pipelines that bridge distant regions of the store, where the connecting content has no shared ancestry, are not a degraded special case: the chains produced by composed similarity walks across such regions exhibit gradient coherence comparable to chains drawn from within a single lineage. Cross-region reasoning is a first-class substrate capability, not a fallback.
