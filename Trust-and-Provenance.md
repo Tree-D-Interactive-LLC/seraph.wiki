@@ -66,7 +66,7 @@ open a Gov-mode store at all — only the enterprise engine can create or operat
 on one. The separation is architectural, not a configuration toggle.
 
 
-## Three independent trust chains
+### Three independent trust chains
 
 A Gov-mode store carries three independent cryptographic trust chains, each
 answering a different question. They are orthogonal: compromising one does not
@@ -83,7 +83,7 @@ license cannot erase signatures already committed; neither can move a record in
 time. Each chain stands on its own.
 
 
-## Per-operator identity
+### Per-operator identity
 
 Every record in a Gov-mode store is attributed to the **individual** operator who
 committed it — not the software license, not a shared service account, but the
@@ -114,7 +114,7 @@ Different operators may use different algorithms within the same store;
 verification selects the right one automatically.
 
 
-## Classification bound to the record itself
+### Classification bound to the record itself
 
 Every record carries its own classification level, compartments, dissemination
 controls, and special-access markings. These are not labels stored beside the
@@ -128,7 +128,7 @@ verification. Classification integrity is not a matter of policy or trust in the
 operator; it is enforced by the same mechanism that protects the content itself.
 
 
-## Mandatory access control, enforced by the substrate
+### Mandatory access control, enforced by the substrate
 
 A Gov-mode store enforces Bell-LaPadula mandatory access control **inside the
 engine** — not as a check the integrating application is trusted to remember to
@@ -149,7 +149,7 @@ meet or exceed the record's level *and* hold every compartment, special-access
 marking, and dissemination caveat the record carries.
 
 
-## Audit without compartment bypass
+### Audit without compartment bypass
 
 An authorized auditor can verify an entire store — chain integrity, classification
 distribution, and operator attribution across every record — **without being able
@@ -163,7 +163,7 @@ distribution of records across classification levels and compartments, and that
 every operator signature is valid — without reading a single classified record.
 
 
-## What a Gov-mode store proves
+### What a Gov-mode store proves
 
 A Gov-mode SERAPH store is a single, portable file that answers — with
 cryptographic proof rather than institutional trust — all of the following at
