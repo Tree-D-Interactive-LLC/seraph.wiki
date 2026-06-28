@@ -3,6 +3,17 @@ Welcome to the SERAPH wiki!
 ### What is SERAPH?
 ### SERAPH — Semantic Retrieval Architecture via Probabilistic Hashing
 
+SERAPH is a single-file knowledge substrate composed of two layers: an emergent similarity geometry that organizes itself, and a declared relationship layer that supports exact structural expression on top. The two layers never interfere with each other. The substrate is encoder agnostic, accommodating text, images, audio, code, scientific data, behavioral content, or any other content that can be represented as a vector.
+
+The result is intuitive memory together with precise, deterministic reasoning pipelines, within the same store. A tamper-evident watermark chain covers both layers in all tiers; Commercial and Enterprise deployments can additionally sign every record with an application-supplied writer key (per-record Ed25519 signatures), binding authorship to a key the customer alone holds — provable even against the licensor. The complete store occupies a single file that can be transferred to any recipient and verified by them without recourse to external systems.
+
+For deployments requiring compartmented access control, the enterprise tier extends the substrate with Bell-LaPadula enforcement, per-operator FIPS signing, classification markings folded into the watermark chain, and a Gov-level audit that verifies classification integrity and operator attribution across every frame — without exposing compartmented content through the audit interface. The same single-file, self-verifying guarantees apply: a sealed Gov-mode store can be transferred between organizations and verified in its entirety by the recipient using only the file and a verification utility.
+
+For products, platforms, or institutions that need to retain information in any modality, declare exactly how items relate, defend that record with cryptographic rigor, and — where the mission demands it — enforce compartmented access control at the substrate level, SERAPH is designed to serve as the underlying layer.
+
+
+### Origins
+
 Its origins extend from knowledge graphs and vector databases, architecting components together to realize bounded propagation retrieval for agents, in order to provide a common memory substrate that is agnostic to use case.
 Many of you may have done the same thing, and have run into the same issues with that methodology. Constantly having to adjust taxonomy and the ontology of the system to fit different operating modes. 
 Existing memory systems for AI agents make a structural compromise: the 'vector space' (where semantic similarity lives) and the 'graph' (where traversal lives) are separate layers that must be kept in sync. Vector stores answer "what is similar?" Graph databases answer "what is connected?" You query one to get candidates, then traverse the other for context. The seam between them is operational overhead, consistency risk, and a conceptual mismatch
