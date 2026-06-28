@@ -21,6 +21,27 @@ When a store is created, its genesis record encodes the precise circumstances of
 
 In a secure store, a Commercial or Enterprise deployment that supplies a writer identity, every committed record carries an Ed25519 signature over the record's content commitment, verified against the writer public key anchored in the genesis attestation. Because that anchor is folded into the genesis watermark, writer identity is load-bearing rather than metadata adjacent to the chain: a store cannot be re-attributed to a different writer without breaking the chain at its root. A verifier replaying the chain produces a complete writer histogram: who contributed which records, in what order, and whether any record was written by a party other than the store's original creator. Cross-author activity is visible immediately. The cost of this attribution is small, under twenty microseconds of signature work per record, dwarfed by the embedding cost that already dominates the write path, and roughly three percent of typical per-record storage.
 
+## Encryption at rest
+
+By default a SERAPH store guarantees *integrity* that nothing was altered but
+not *confidentiality*. For data that must also be protected on disk, Commercial
+and Enterprise stores can be created as **encrypted capsules**: content,
+embeddings, and metadata are encrypted with **AES-256-GCM** under a key the
+customer controls, a passphrase, a raw 256-bit key, or (on the roadmap) a
+post-quantum key. Encryption is transparent: once the key is supplied, search and
+reasoning behave exactly as on an open store.
+
+A capsule's **integrity skeleton**: each record's place in the chain and its
+signatures stays verifiable **without the content key**. A recipient can confirm
+a capsule is intact and correctly attributed before decrypting it, or without ever
+decrypting it at all.
+
+The protection is scoped honestly: it defends the file **at rest** against someone
+who holds the file but not the key. It is not a substitute for runtime memory
+protection, and searching a capsule requires the key there is no search over
+still-encrypted content. Someone with the file alone can still see the store's
+structural shape, but none of what it contains.
+
 ### Sealing
 
 A store may be sealed when its content is final. Sealing appends a signed sentinel record and one-way refuses all further writes from the engine. The seal travels with the store as part of the chain itself, not as a sidecar file, so recipients of a sealed store can confirm at a glance that it was distributed as a finished artifact rather than handed off mid-edit. Records committed after a seal are visible as such in audit, and the substrate's secure mode refuses to produce them in the first place.
