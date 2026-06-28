@@ -1,4 +1,5 @@
-SERAPH ships cryptographic trust as a substrate-level capability rather than an aftermarket addition. This holds in the current 0.2.0 release, built on the v3 (calibration-free) substrate: the trust layer sits above the store's quantization format and is unaffected by it, so the guarantees below are identical regardless of how a frame's embedding is encoded on disk. Every store carries an attestation of its creator from genesis. When the application supplies a writer identity — the standard configuration for Commercial and Enterprise deployments — every committed record additionally carries a signature over its content, attributing it to that writer's key. Two independent facts are recorded and separately verifiable: the *license* under which the store was created (attested by SERAPH's licensor) and the *writer* who signed each record (a key the customer holds and SERAPH never sees). Internal tamper-evidence is thereby extended from "the chain is internally consistent" to "every record is provably attributable to the writer who created it, and that attribution cannot be silently transferred or forged — not even by the licensor."
+### SERAPH ships cryptographic trust as a substrate-level capability 
+Rather than an aftermarket addition it is the substrate. This holds in the current 0.2.0 release, built on the v3 (calibration-free) substrate: the trust layer sits above the store's quantization format and is unaffected by it, so the guarantees below are identical regardless of how a frame's embedding is encoded on disk. Every store carries an attestation of its creator from genesis. When the application supplies a writer identity — the standard configuration for Commercial and Enterprise deployments — every committed record additionally carries a signature over its content, attributing it to that writer's key. Two independent facts are recorded and separately verifiable: the *license* under which the store was created (attested by SERAPH's licensor) and the *writer* who signed each record (a key the customer holds and SERAPH never sees). Internal tamper-evidence is thereby extended from "the chain is internally consistent" to "every record is provably attributable to the writer who created it, and that attribution cannot be silently transferred or forged — not even by the licensor."
 
 SERAPH is distributed in three license tiers. The tier determines the security posture available to the operator:
 
@@ -47,7 +48,7 @@ The result is a knowledge base that answers, with cryptographic rigor, the quest
 In prior versions this guarantee was specified and held in reserve, activated only by deployments that required it. As of the 0.2.0 release, the Commercial and Enterprise tiers unlock the full trust model: internal integrity and genesis attestation apply to every store automatically, and — once the application supplies a writer identity — per-record writer signatures, external time anchoring, and one-way sealing operate from the moment of store creation. The license gates the tier; the application supplies the writer key. Free-tier stores retain the watermark chain and genesis attestation — the append-only integrity guarantee — but do not carry per-record writer signatures or support sealing. For deployments in which a knowledge artifact must travel between organizations, the Commercial tier transforms verification from a matter of institutional trust to a matter of arithmetic.
 
 
- Enterprise: Compartmented Stores & Operator Identity
+### Enterprise: Compartmented Stores & Operator Identity
 
 > Public overview of SERAPH's enterprise (Gov) mode. For deployments where
 > classification, compartmentation, and per-operator accountability are
@@ -64,7 +65,6 @@ of the substrate, not a layer bolted on top: a standard SERAPH engine will not
 open a Gov-mode store at all — only the enterprise engine can create or operate
 on one. The separation is architectural, not a configuration toggle.
 
----
 
 ## Three independent trust chains
 
@@ -82,7 +82,6 @@ A forged operator credential cannot invalidate the license chain; a lapsed
 license cannot erase signatures already committed; neither can move a record in
 time. Each chain stands on its own.
 
----
 
 ## Per-operator identity
 
@@ -114,7 +113,6 @@ is indifferent to where the key lives.
 Different operators may use different algorithms within the same store;
 verification selects the right one automatically.
 
----
 
 ## Classification bound to the record itself
 
@@ -129,7 +127,6 @@ example — breaks the cryptographic chain at exactly that record and is detecte
 verification. Classification integrity is not a matter of policy or trust in the
 operator; it is enforced by the same mechanism that protects the content itself.
 
----
 
 ## Mandatory access control, enforced by the substrate
 
@@ -151,7 +148,6 @@ Access is decided by the standard lattice **dominance** rule — a clearance mus
 meet or exceed the record's level *and* hold every compartment, special-access
 marking, and dissemination caveat the record carries.
 
----
 
 ## Audit without compartment bypass
 
@@ -166,7 +162,6 @@ boundary rather than through it. An auditor can confirm, for instance, the
 distribution of records across classification levels and compartments, and that
 every operator signature is valid — without reading a single classified record.
 
----
 
 ## What a Gov-mode store proves
 
