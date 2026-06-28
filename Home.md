@@ -1,7 +1,7 @@
 Welcome to the SERAPH wiki!
 
 ### What is SERAPH?
-     ###SERAPH — Semantic Retrieval Architecture via Probabilistic Hashing
+     ### SERAPH — Semantic Retrieval Architecture via Probabilistic Hashing
 
 Its origins extend from knowledge graphs and vector databases, architecting components together to realize bounded propagation retrieval for agents, in order to provide a common memory substrate that is agnostic to use case.
 Many of you may have done the same thing, and have run into the same issues with that methodology. Constantly having to adjust taxonomy and the ontology of the system to fit different operating modes. 
