@@ -45,7 +45,7 @@ Once recorded, every piece of content is recorded permanently. New information e
 
 ### Built-in Tamper Evidence
 
-Each record is cryptographically chained to its predecessor, attribution to a licensed creator. The genesis record encodes the creator's identity into the chain's root, and every subsequent committed record carries an Ed25519 signature over its content commitment. Any modification, whether to content, ordering, declared relationships, or attribution, visibly breaks the chain at verification time. The memory itself constitutes the audit trail, and every record in that trail names the party responsible for it.
+Each record is cryptographically chained to its predecessor, and in a secure store — a Commercial or Enterprise deployment with a supplied writer identity — every record additionally carries a signed attribution to the writer who committed it. The genesis record encodes the creator's identity into the chain's root, and every subsequent committed record carries an Ed25519 signature over its content commitment, verified against the writer key recorded at genesis. Any modification, whether to content, ordering, declared relationships, or attribution, visibly breaks the chain at verification time. The memory itself constitutes the audit trail, and every record in that trail names the party responsible for it.
 
 ### Operation Without External Services
 
