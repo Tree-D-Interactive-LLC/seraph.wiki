@@ -21,7 +21,7 @@ When a store is created, its genesis record encodes the precise circumstances of
 
 In a secure store, a Commercial or Enterprise deployment that supplies a writer identity, every committed record carries an Ed25519 signature over the record's content commitment, verified against the writer public key anchored in the genesis attestation. Because that anchor is folded into the genesis watermark, writer identity is load-bearing rather than metadata adjacent to the chain: a store cannot be re-attributed to a different writer without breaking the chain at its root. A verifier replaying the chain produces a complete writer histogram: who contributed which records, in what order, and whether any record was written by a party other than the store's original creator. Cross-author activity is visible immediately. The cost of this attribution is small, under twenty microseconds of signature work per record, dwarfed by the embedding cost that already dominates the write path, and roughly three percent of typical per-record storage.
 
-## Encryption at rest
+### Encryption at rest
 
 By default a SERAPH store guarantees *integrity* that nothing was altered but
 not *confidentiality*. For data that must also be protected on disk, Commercial
