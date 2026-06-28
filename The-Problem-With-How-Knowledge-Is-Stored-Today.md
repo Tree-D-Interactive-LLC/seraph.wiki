@@ -1,6 +1,6 @@
 Every knowledge system on the market forces the same compromise: **vectors or structure, pick one.**
 
-**Vector databases** (Pinecone, Weaviate, Chroma, Qdrant) give you fast similarity search over a flat index of points. That's it. There are no relationships between results, no provenance, no structure. You get a ranked list and everything else — why these results relate, whether they contradict each other, whether they've been tampered with — is your problem to solve in application code.
+**Vector databases** (Pinecone, Weaviate, Chroma, Qdrant) give you fast similarity search over a flat index of points. That's it. There are no relationships between results, no provenance, no structure. You get a ranked list and everything else, why these results relate, whether they contradict each other, whether they've been tampered with — is your problem to solve in application code.
 
 **Knowledge graphs** (Neo4j, Amazon Neptune) give you explicit structure and traversal. But someone has to author every edge. Someone has to design the schema. Someone has to run an extraction pipeline. The graph is only as complete as the human or NLP model that built it, and it can't answer "what's semantically similar?" without bolting on a vector store as a sidecar.
 
