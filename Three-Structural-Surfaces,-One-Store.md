@@ -6,7 +6,8 @@ SERAPH is the only knowledge substrate with **three distinct structural surfaces
 
 The first two are emergent, they fall out of the data. The third is curated, it captures directional, authoritative relations the geometry has no way to assert: citation, causal links, domain-specific structure. Two relations people often expect to live here are handled natively instead, and neither needs a typed edge: **contradiction** is *detected* from the emergent geometry (see below), and **supersession** is a frame-lifecycle status (`Superseded`, plus redirect frames on consolidation), not an edge. All three surfaces share the same provenance guarantees. Typed-edge mutations are recorded as sentinel frames in the watermark chain, they're as tamper-evident as content commits.
 
-**Emergent surfaces: agreement and disagreement.** The embedding field and parent tree can agree, disagree, or partially overlap. SERAPH exposes this through a three-population model:
+### **Emergent surfaces: agreement and disagreement.** 
+The embedding field and parent tree can agree, disagree, or partially overlap. SERAPH exposes this through a three-population model:
 
 | Population | Meaning |
 |---|---|
@@ -16,7 +17,8 @@ The first two are emergent, they fall out of the data. The third is curated, it 
 
 The *ratios between populations* are themselves diagnostic — no other system can compute them because no other system has both emergent surfaces. This is also how SERAPH **detects contradiction**: a pair that is cosine-close but whose content diverges (geometric or consensus population) is a conflict the geometry surfaces on its own, no edge required. Contradiction is a *property of the geometry*, read directly off these two surfaces.
 
-**Typed edges: structure the geometry can't see.** An embedding can tell you two frames are semantically close. It cannot tell you one *cites* the other as evidence, that one *causes* another, or any domain-specific relation you need to author. Those are directional, authoritative claims neither the geometry nor the frame lifecycle expresses. Typed edges capture them. (Contradiction and supersession are different — contradiction SERAPH *detects* geometrically, and supersession is carried by frame status. A typed `contradicts` or `supersedes` edge is only for recording a curated, adjudicated assertion on top of those native mechanisms, never the primary way SERAPH knows.) Typed edges are:
+### **Typed edges: structure the geometry can't see.** 
+An embedding can tell you two frames are semantically close. It cannot tell you one *cites* the other as evidence, that one *causes* another, or any domain-specific relation you need to author. Those are directional, authoritative claims neither the geometry nor the frame lifecycle expresses. Typed edges capture them. (Contradiction and supersession are different — contradiction SERAPH *detects* geometrically, and supersession is carried by frame status. A typed `contradicts` or `supersedes` edge is only for recording a curated, adjudicated assertion on top of those native mechanisms, never the primary way SERAPH knows.) Typed edges are:
 
 - **Append-only and auditable.** Assertions and retractions are logged as sentinel frames — never mutated, always replayable.
 - **Structurally isolated.** Typed edges never affect in-degree, eigenframe promotion, or similarity scoring. The emergent geometry stays pure.
@@ -38,3 +40,18 @@ A vector database gives you geometric proximity. A knowledge graph gives you aut
 * From this claim, follow DERIVED-FROM back to its sources and surface any source that has since been SUPERSEDED.
 
 Each step is declarative, deterministic, and composable. The pipelines are the queries. Pipelines that bridge distant regions of the store, where the connecting content has no shared ancestry, are not a degraded special case: the chains produced by composed similarity walks across such regions exhibit gradient coherence comparable to chains drawn from within a single lineage. Cross-region reasoning is a first-class substrate capability, not a fallback.
+
+### Two Layers, One Substrate
+
+The role of each layer is most clearly seen in the following comparison.
+
+|  | **Emergent layer** | **Declared layer** |
+| --- | --- | --- |
+| **Built by** | Automatically, at the moment content arrives | Declared by the application or operator |
+| **Used for** | Discovery, similarity, neighborhoods, steering | Precise queries, compliance walks, deterministic pipelines |
+| **Strengths** | Captures meaning the way users actually engage with it; requires no schema | Captures the exact structure a domain requires; explicit and auditable |
+| **Independence** | Cannot be polluted by declared edges | Cannot distort the underlying geometry |
+| **Composes with the other** | Yes, within a single query | Yes, within a single query |
+| **Modality** | Whatever the encoder operates on | Independent of modality |
+
+This architectural decision broadens SERAPH's applicability. Designers are no longer forced to choose between an intuitive memory and an explicit memory. The intuitive substrate handles similarity. The explicit overlay handles those parts of the system where exactness is essential. Both reside in the same file, are queried together, and are verified together.
