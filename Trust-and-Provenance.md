@@ -83,7 +83,7 @@ weaken the others, and all three are checked together.
 | **Time anchor** | *When* was it written? | RFC 3161 TSAs / OpenTimestamps |
 
 
-### Per-operator identity
+## Per-operator identity
 
 Every record in a Gov-mode store is attributed to the **individual** operator who
 committed it — not the software license, not a shared service account, but the
@@ -94,6 +94,12 @@ certificate). The customer's application validates the certificate against its
 trust anchors and derives the operator's clearance; SERAPH then signs each record
 with that operator's key and records enough to let any future verifier confirm
 authorship **offline** — no live certificate or directory lookup required.
+
+That attribution is **tamper-evident**: an operator's identity is sealed into the
+same cryptographic chain as the content it signs, so authorship cannot be altered,
+swapped to another operator, or stripped after the fact without breaking the
+record's seal. A verifier confirms not merely that a record was signed, but that
+it was signed by the operator the chain itself names.
 
 Crucially, **the private key never leaves the customer's control.** SERAPH only
 ever asks the operator's provider to produce a signature; it never holds, ships,
