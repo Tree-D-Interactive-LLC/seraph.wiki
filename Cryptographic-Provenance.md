@@ -1,4 +1,4 @@
-Every frame's watermark depends on its parent's watermark, which depends on *its* parent's watermark, all the way back to genesis. Modify one frame's content, embedding, or parent, and every descendant watermark breaks. This is the same mechanism as a blockchain — but SERAPH didn't add it for security. It's a consequence of how the watermark formula works.
+Every frame's watermark depends on its parent's watermark, which depends on *its* parent's watermark, all the way back to genesis. Modify one frame's content, embedding, or parent, and every descendant watermark breaks. This is the same mechanism as a blockchain, SERAPH didn't add it for security. It's a consequence of how the watermark formula works.
 
 **What this gives you:**
 - Tamper-evidence across the entire store. `verify()` validates the full chain in one call.
