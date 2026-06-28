@@ -1,3 +1,0 @@
-SERAPH does not assume that content is text, nor that it is language at all. Provided with any encoder that produces normalized vectors, the same substrate organizes images, audio, code, molecules, behavioral traces, or any other content with a similarity structure. Capabilities travel with the substrate rather than with the modality.
-
-95% of testing and claims made by SERAPH were on semantic models. Limited testing has been done with code encoders, that testing is an ongoing experiment to qualitatively quantify the systems abilities beyond semantics, and the interleaving of the two. 
