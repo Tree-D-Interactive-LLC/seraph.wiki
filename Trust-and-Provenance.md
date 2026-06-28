@@ -15,11 +15,11 @@ All three tiers receive the full DSG substrate: emergent similarity, declared re
 
 ### Genesis Attestation
 
-When a store is created, its genesis record encodes the precise circumstances of its origin: the wall-clock time of creation, the embedding model in use, a hash of the configuration that governs the substrate's geometry, an optional external time anchor, the licensor-signed license attestation of the party who created it (customer UUID, tier, validity), and — when a writer identity is supplied — the writer's public key and signing algorithm, which become the anchor against which every per-record signature is later verified. These are canonically serialized and folded into the genesis watermark, becoming the cryptographic anchor from which the rest of the chain extends. Any subsequent attempt to claim a different creator, configuration, writer key, or moment of origin invalidates the chain at its root.
+When a store is created, its genesis record encodes the precise circumstances of its origin: the wall-clock time of creation, the embedding model in use, a hash of the configuration that governs the substrate's geometry, an optional external time anchor, the licensor-signed license attestation of the party who created it (customer UUID, tier, validity), and when a writer identity is supplied, the writer's public key and signing algorithm, which become the anchor against which every per-record signature is later verified. These are canonically serialized and folded into the genesis watermark, becoming the cryptographic anchor from which the rest of the chain extends. Any subsequent attempt to claim a different creator, configuration, writer key, or moment of origin invalidates the chain at its root.
 
 ### Per-Record Writer Attribution
 
-In a secure store — a Commercial or Enterprise deployment that supplies a writer identity — every committed record carries an Ed25519 signature over the record's content commitment, verified against the writer public key anchored in the genesis attestation. Because that anchor is folded into the genesis watermark, writer identity is load-bearing rather than metadata adjacent to the chain: a store cannot be re-attributed to a different writer without breaking the chain at its root. A verifier replaying the chain produces a complete writer histogram: who contributed which records, in what order, and whether any record was written by a party other than the store's original creator. Cross-author activity is visible immediately. The cost of this attribution is small — under twenty microseconds of signature work per record, dwarfed by the embedding cost that already dominates the write path, and roughly three percent of typical per-record storage.
+In a secure store, a Commercial or Enterprise deployment that supplies a writer identity, every committed record carries an Ed25519 signature over the record's content commitment, verified against the writer public key anchored in the genesis attestation. Because that anchor is folded into the genesis watermark, writer identity is load-bearing rather than metadata adjacent to the chain: a store cannot be re-attributed to a different writer without breaking the chain at its root. A verifier replaying the chain produces a complete writer histogram: who contributed which records, in what order, and whether any record was written by a party other than the store's original creator. Cross-author activity is visible immediately. The cost of this attribution is small, under twenty microseconds of signature work per record, dwarfed by the embedding cost that already dominates the write path, and roughly three percent of typical per-record storage.
 
 ### Sealing
 
@@ -31,11 +31,11 @@ The chain's lower bound, the moment its content was first committed, can be cryp
 
 ### Distribution and Audit
 
-A single call returns a structured audit of any store: chain integrity, genesis reconstruction, operator identity signature, anchor validity, sealed status, writer histogram, cross-author write counts, and the signature validity of every individual record. Verifiers extract the writer's public key directly from the genesis attestation and validate every per-record signature without any out-of-band lookup. (The licensor's signature in genesis attests the *license* — customer UUID, tier, validity — not the writer key; the two are independent facts, which is precisely what makes authorship provable even against the licensor.) A third party receiving a sealed store can verify everything it claims using only the file and a standalone verification utility — no network connectivity, no contractual relationship, no acquisition of a license required.
+A single call returns a structured audit of any store: chain integrity, genesis reconstruction, operator identity signature, anchor validity, sealed status, writer histogram, cross-author write counts, and the signature validity of every individual record. Verifiers extract the writer's public key directly from the genesis attestation and validate every per-record signature without any out-of-band lookup. (The licensor's signature in genesis attests the *license* , customer UUID, tier, validity, not the writer key; the two are independent facts, which is precisely what makes authorship provable even against the licensor.) A third party receiving a sealed store can verify everything it claims using only the file and a standalone verification utility — no network connectivity, no contractual relationship, no acquisition of a license required.
 
 ### Licensed Commercial Deployment
 
-As of the 0.2.0 release, Commercial and Enterprise SERAPH stores are cryptographically bound to the licensed deployment that produced them. Chains from authorized installations are inherently distinguishable from those of unauthorized installations — not as a form of copy protection but as substrate-level provenance that any third party can verify with the binary alone. For compliance-sensitive customers, this distinction represents real commercial value: the artifact defends its own origin without dependence on external trust. Free-tier stores carry genesis attestation and watermark-chain integrity but do not carry per-record writer signatures; the upgrade path from Free to Commercial adds per-record writer attribution — engaged when the application supplies a writer key — without requiring re-ingestion of existing content.
+As of the 0.2.0 release, Commercial and Enterprise SERAPH stores are cryptographically bound to the licensed deployment that produced them. Chains from authorized installations are inherently distinguishable from those of unauthorized installations, not as a form of copy protection but as substrate-level provenance that any third party can verify with the binary alone. For compliance-sensitive customers, this distinction represents real commercial value: the artifact defends its own origin without dependence on external trust. Free-tier stores carry genesis attestation and watermark-chain integrity but do not carry per-record writer signatures; the upgrade path from Free to Commercial adds per-record writer attribution, engaged when the application supplies a writer key, without requiring re-ingestion of existing content.
 
 ### Boundaries of the Cryptographic Guarantee
 
@@ -47,7 +47,7 @@ The result is a knowledge base that answers, with cryptographic rigor, the quest
 
 *What did we record, what did we claim about it, when did we record it, who recorded it, and can all of that be proven?*
 
-In prior versions this guarantee was specified and held in reserve, activated only by deployments that required it. As of the 0.2.0 release, the Commercial and Enterprise tiers unlock the full trust model: internal integrity and genesis attestation apply to every store automatically, and — once the application supplies a writer identity — per-record writer signatures, external time anchoring, and one-way sealing operate from the moment of store creation. The license gates the tier; the application supplies the writer key. Free-tier stores retain the watermark chain and genesis attestation — the append-only integrity guarantee — but do not carry per-record writer signatures or support sealing. For deployments in which a knowledge artifact must travel between organizations, the Commercial tier transforms verification from a matter of institutional trust to a matter of arithmetic.
+In prior versions this guarantee was specified and held in reserve, activated only by deployments that required it. As of the 0.2.0 release, the Commercial and Enterprise tiers unlock the full trust model: internal integrity and genesis attestation apply to every store automatically, and once the application supplies a writer identity, per-record writer signatures, external time anchoring, and one-way sealing operate from the moment of store creation. The license gates the tier; the application supplies the writer key. Free-tier stores retain the watermark chain and genesis attestation — the append-only integrity guarantee — but do not carry per-record writer signatures or support sealing. For deployments in which a knowledge artifact must travel between organizations, the Commercial tier transforms verification from a matter of institutional trust to a matter of arithmetic.
 
 
 For deployments requiring compartmented access control and per-operator accountability, the Enterprise tier extends this trust model further
@@ -56,17 +56,17 @@ For deployments requiring compartmented access control and per-operator accounta
 
 > Public overview of SERAPH's enterprise (Gov) mode. For deployments where
 > classification, compartmentation, and per-operator accountability are
-> requirements rather than preferences — intelligence, defense, law
+> requirements rather than preferences, intelligence, defense, law
 > enforcement, and regulated enterprise.
 
 SERAPH's enterprise tier extends the substrate's trust model from *what was
 recorded and by whom* to **who was cleared to record it, at what classification,
-in which compartments — and whether all of that can be proven at the level of an
+in which compartments and whether all of that can be proven at the level of an
 individual record.**
 
 Gov mode is a distinct security posture fixed when a store is created. It is part
 of the substrate, not a layer bolted on top: a standard SERAPH engine will not
-open a Gov-mode store at all — only the enterprise engine can create or operate
+open a Gov-mode store at all, only the enterprise engine can create or operate
 on one. The separation is architectural, not a configuration toggle.
 
 
@@ -81,10 +81,6 @@ weaken the others, and all three are checked together.
 | **Software license** | Is this an authorized engine at the correct tier? | SERAPH licensor signature |
 | **Operator identity** | *Who* wrote each record? | The customer's own PKI |
 | **Time anchor** | *When* was it written? | RFC 3161 TSAs / OpenTimestamps |
-
-A forged operator credential cannot invalidate the license chain; a lapsed
-license cannot erase signatures already committed; neither can move a record in
-time. Each chain stands on its own.
 
 
 ### Per-operator identity
