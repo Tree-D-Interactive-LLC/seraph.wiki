@@ -88,7 +88,7 @@ operator; it is enforced by the same mechanism that protects the content itself.
 
 ## Encryption at rest
 
-By default a SERAPH store guarantees *integrity* — that nothing was altered — but
+By default a SERAPH store guarantees *integrity* that nothing was altered but
 not *confidentiality*. For data that must also be protected on disk, Commercial
 and Enterprise stores can be created as **encrypted capsules**: content,
 embeddings, and metadata are encrypted with **AES-256-GCM** under a key the
