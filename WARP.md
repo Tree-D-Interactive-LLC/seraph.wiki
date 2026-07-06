@@ -1,4 +1,4 @@
-Plain search finds what's close to the query. Warp reshapes the query vector at retrieval time to steer search toward, away from, or between concepts — without modifying stored data.
+Plain search finds what's close to the query in its domain. Warp reshapes the query vector at retrieval time to steer search toward other domains, away from, or between concepts without modifying stored data.
 
 **Three operating regimes** (empirically validated, not tuning parameters):
 
