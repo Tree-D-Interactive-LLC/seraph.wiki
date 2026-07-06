@@ -18,3 +18,29 @@ to tune for your own corpus:
 > one thing it's designed not to be. The honest test is reading the results:
 > retrieval routes by *intent*, and the right answer is the one the geometry
 > reaches, not necessarily the closest vector.
+
+
+---
+## Performance at a glance
+
+Measured on a single RTX 4070 (12 GB), `bge-small` 384-dim encoder, a 900,000-item
+Wikipedia corpus.
+
+| Operation | Result |
+|-----------|--------|
+| **Search latency** (900k items) | **~0.9 ms** typical query |
+| **Ingest** | **~1,400 items/sec**, flat from 1k to 900k |
+| **Encoding** (GPU) | ~1,300/sec on full paragraphs, up to ~8,500/sec on short text |
+| **Integrity verify** | ~1.2M items/sec — a 900k store audits in **under 1 second** |
+| **Federation routing** | ~0.005 ms to route a query to the right store |
+| **Provenance depth** | 5–12 hops to origin (short, verifiable chains) |
+
+A few things worth calling out:
+
+- **Search is sub-millisecond and stays nearly flat to 100k items**, rising only
+  gently beyond that. It scales because entry selection runs on the GPU and the
+  graph walk only ever touches the relevant region — not the whole store.
+- **Ingest throughput is flat across three orders of magnitude.** Bulk-building
+  a large store doesn't slow down as it grows.
+- **Integrity is cheap enough to run routinely.** The whole store re-verifies from
+  its cryptographic chain in well under a second.
