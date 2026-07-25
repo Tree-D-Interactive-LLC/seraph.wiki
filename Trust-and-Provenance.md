@@ -34,7 +34,8 @@ reasoning behave exactly as on an open store.
 A capsule's **integrity skeleton**: each record's place in the chain and its
 signatures stays verifiable **without the content key**. A recipient can confirm
 a capsule is intact and correctly attributed before decrypting it, or without ever
-decrypting it at all.
+decrypting it at all. 
+***Retracted, this capability due to recent changes has been deprecated, due to susceptibility to confirmation attack surface***
 
 The protection is scoped honestly: it defends the file **at rest** against someone
 who holds the file but not the key. It is not a substitute for runtime memory
